@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Charles Xu | HW4 Cloth Simulation</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: #262630;
+            background: #f4f3f0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.48
+        }
+
+        main {
+            max-width: 1030px;
+            margin: 40px auto;
+            background: white;
+            padding: 45px 64px
+        }
+
+        .page {
+            padding: 0 0 35px;
+            margin: 0 0 35px;
+            border-bottom: 1px solid #ddd
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #482832;
+            line-height: 1.2
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 42px;
+            margin: 4px 0 14px
+        }
+
+        h2 {
+            font-size: 23px;
+            margin: 25px 0 12px
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 20px 0 8px
+        }
+
+        p {
+            margin: 9px 0 12px
+        }
+
+        .eyebrow,
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: #706367;
+            font-weight: bold
+        }
+
+        .author {
+            font-size: 19px
+        }
+
+        .links,
+        .sources {
+            font-size: 12px
+        }
+
+        a {
+            color: #70414e;
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        code {
+            font-size: .9em;
+            background: #f5f2f3;
+            padding: 1px 3px;
+            border-radius: 3px
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            align-items: start;
+            margin: 15px 0
+        }
+
+        .two {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .three {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        figure {
+            margin: 15px auto;
+            max-width: 100%;
+            break-inside: avoid
+        }
+
+        .grid figure {
+            margin: 0
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: black;
+            border: 1px solid #e0d8dc
+        }
+
+        figcaption {
+            font-size: 11px;
+            line-height: 1.3;
+            padding-top: 6px;
+            color: #59515a
+        }
+
+        .equation {
+            text-align: center;
+            background: #f6f3f4;
+            padding: 11px;
+            margin: 13px 0;
+            font-family: Georgia, serif;
+            font-size: 17px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 12px;
+            margin: 14px 0
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd
+        }
+
+        th {
+            background: #f6f3f4
+        }
+
+        header {
+            margin-bottom: 22px
+        }
+
+        section:nth-child(2)>figure {
+            max-width: 540px
+        }
+
+        .boundary-subdivision>figure {
+            max-width: 430px
+        }
+
+        @media(max-width:720px) {
+            main {
+                margin: 0;
+                padding: 24px
+            }
+
+            .three {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            h1 {
+                font-size: 32px
+            }
+        }
+
+        @page {
+            size: letter;
+            margin: 0.45in 0.5in 0.45in
+        }
+
+        @media print {
+            body {
+                background: white;
+                font-size: 10.5pt;
+                line-height: 1.38;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact
+            }
+
+            main {
+                max-width: none;
+                margin: 0;
+                padding: 0
+            }
+
+            .page {
+                margin: 0;
+                padding: 0;
+                border: 0;
+                break-after: page
+            }
+
+            .page:last-child {
+                break-after: auto
+            }
+
+            h1 {
+                font-size: 28pt
+            }
+
+            h2 {
+                font-size: 16pt;
+                margin: 16px 0 9px
+            }
+
+            h3 {
+                font-size: 12pt;
+                margin: 13px 0 6px
+            }
+
+            p {
+                margin: 6px 0 9px
+            }
+
+            .grid {
+                gap: 12px;
+                margin: 11px 0
+            }
+
+            .three {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            figcaption {
+                font-size: 8pt
+            }
+
+            figure {
+                margin: 10px auto
+            }
+
+            .equation {
+                padding: 7px;
+                margin: 9px 0;
+                font-size: 12pt
+            }
+
+            table {
+                font-size: 9pt;
+                margin: 9px 0
+            }
+
+            td,
+            th {
+                padding: 6px 8px
+            }
+
+            .links,
+            .sources {
+                font-size: 8.5pt
+            }
+
+            header {
+                margin-bottom: 14px
+            }
+
+            section:nth-child(2)>figure {
+                max-width: 395px
+            }
+
+            .boundary-subdivision>figure {
+                max-width: 315px
+            }
+        }
+
+        .hero {
+            max-width: 480px
+        }
+
+        .compact {
+            max-width: 345px
+        }
+
+        .three figure {
+            min-width: 0
+        }
+
+        @media print {
+            .hero {
+                max-width: 430px
+            }
+
+            .compact {
+                max-width: 300px
+            }
+
+            .page {
+                break-inside: avoid
+            }
+        }
+
+        .grid figure {
+            width: 100%;
+            margin: 0
+        }
+
+        .grid img {
+            width: 100%;
+            display: block
+        }
+
+        .single {
+            max-width: 450px;
+            margin: 12px auto
+        }
+
+        .single img {
+            width: 100%
+        }
+
+        .page:last-child {
+            border: 0
+        }
+
+        @media print {
+            .single {
+                max-width: 330px
+            }
+
+            .page {
+                break-inside: auto
+            }
+
+            .single.short {
+                max-width: 225px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="page">
+            <header>
+                <div class="eyebrow">CS184 / 284A · FALL 2026</div>
+                <h1>Homework 4 · Cloth Simulation</h1>
+                <div class="author">Charles Xu</div>
+                <div class="links"><a href="https://cal-cs184-student.github.io/hw4-charles-writeup/">Project
+                        webpage</a> · <a href="https://github.com/cal-cs184-student/hw4-charles">Code repository</a>
+                </div>
+            </header>
+            <h2>Overview</h2>
+            <p>This simulator starts with a flat sheet. Gravity pulls it down, springs hold it together, and the cloth
+                can land on a floor, catch on a sphere, or fold over itself. The sphere made the effect of stiffness
+                easiest to see. With the same sheet and the same drop, changing just the springs turned narrow pleats
+                into broad folds.</p>
+            <h2>Part 1 · Masses and springs</h2>
+            <p>The sheet in pinned2.json has 50 rows of 50 points, with two corners held in place. Each point connects
+                to its immediate neighbors along the rows and columns. Diagonal springs brace each square, and longer
+                springs connect points two places apart to resist bending.</p>
+            <div class="grid three">
+                <figure><img src="images/wire-square.png" alt="Shearing off">
+                    <figcaption>Shearing off</figcaption>
+                </figure>
+                <figure><img src="images/wire-diagonal.png" alt="Shearing only">
+                    <figcaption>Shearing only</figcaption>
+                </figure>
+                <figure><img src="images/wire-all.png" alt="All springs">
+                    <figcaption>All springs</figcaption>
+                </figure>
+            </div>
+            <div class="grid three">
+                <figure><img src="images/wire-square-detail.png" alt="Rows and columns">
+                    <figcaption>Rows and columns</figcaption>
+                </figure>
+                <figure><img src="images/wire-diagonal-detail.png" alt="Crossing diagonals">
+                    <figcaption>Crossing diagonals</figcaption>
+                </figure>
+                <figure><img src="images/wire-all-detail.png" alt="Both patterns together">
+                    <figcaption>Both patterns together</figcaption>
+                </figure>
+            </div>
+            <p>The bottom row enlarges the same patch of each wireframe. The longer bending springs sit on top of the
+                row and column lines, so switching off shearing leaves a square grid.</p>
+        </section>
+        <section class="page">
+            <h2>Part 2 · How the cloth moves</h2>
+            <p>At each step, gravity pulls on every point and each spring pulls or pushes its ends toward their original
+                spacing. A free point keeps part of its last movement and picks up speed from the forces on it. The
+                pinned points stay put. A final stretch correction pulls back springs that exceed 110% of their starting
+                length.</p>
+            <h3>Spring stiffness</h3>
+            <div class="grid three">
+                <figure><img src="images/soft.png" alt="kₛ = 500">
+                    <figcaption><i>k</i><sub>s</sub> = 500</figcaption>
+                </figure>
+                <figure><img src="images/base.png" alt="kₛ = 5,000 · default">
+                    <figcaption><i>k</i><sub>s</sub> = 5,000 · default</figcaption>
+                </figure>
+                <figure><img src="images/stiff.png" alt="kₛ = 50,000">
+                    <figcaption><i>k</i><sub>s</sub> = 50,000</figcaption>
+                </figure>
+            </div>
+            <p>All three sheets start flat and swing down. The soft sheet stretches farther and develops a second crease
+                below the pins. The stiff sheet hangs straighter. By frame 400, the midpoint between the two pins sits
+                about 20 cm below them in the soft run, 18 cm in the default run, and 7 cm in the stiff run. The
+                starting sheet is one meter wide.</p>
+            <h3>Density</h3>
+            <div class="grid three">
+                <figure><img src="images/light.png" alt="Density 30">
+                    <figcaption>Density 30</figcaption>
+                </figure>
+                <figure><img src="images/base.png" alt="Density 150 · default">
+                    <figcaption>Density 150 · default</figcaption>
+                </figure>
+                <figure><img src="images/heavy.png" alt="Density 500">
+                    <figcaption>Density 500</figcaption>
+                </figure>
+            </div>
+            <p>Changing the mass has a similar visible effect. The free edge starts falling at about the same rate in
+                all three runs. Once the pins support the weight, the heavy sheet stretches the springs more and the
+                upper edge sags. The lighter sheet has a shallower crease. These are also frame 400, with the same
+                camera and spring stiffness.</p>
+        </section>
+        <section class="page">
+            <h2>Part 2 · Damping and four pinned corners</h2>
+            <h3>The same moment in three swings</h3>
+            <div class="grid three">
+                <figure><img src="images/swing-lowd.png" alt="0.02% damping">
+                    <figcaption>0.02% damping</figcaption>
+                </figure>
+                <figure><img src="images/swing-base.png" alt="0.2% · default">
+                    <figcaption>0.2% · default</figcaption>
+                </figure>
+                <figure><img src="images/swing-highd.png" alt="1% damping">
+                    <figcaption>1% damping</figcaption>
+                </figure>
+            </div>
+            <p>At frame 70, the low-damping sheet has already swung past vertical and come back up on the other side.
+                The default sheet is close to vertical. With 1% damping, the free edge is still on its way down. The
+                colors show which direction the surface faces, making the swing easier to follow.</p>
+            <h3>Four corners held in place</h3>
+            <div class="single">
+                <figure><img src="images/four.png" alt="pinned4.json at rest, with the default settings.">
+                    <figcaption>pinned4.json at rest, with the default settings.</figcaption>
+                </figure>
+            </div>
+            <p>With all four corners pinned, the edges droop and the center forms a shallow bowl. The center settles
+                about 26 cm below the corners. This run uses the scene defaults of <i>k</i><sub>s</sub> = 5,000, density
+                150, and 0.2% damping.</p>
+        </section>
+        <section class="page">
+            <h2>Part 3 · Landing on a sphere and a plane</h2>
+            <p>If a point moves inside the sphere, the simulator finds the surface in the direction from the sphere
+                center to that point. For the floor, it measures how far the point has crossed the plane and brings it
+                just above the surface. Friction reduces the movement along either surface so the cloth can settle.</p>
+            <h3>Same sphere, three spring settings</h3>
+            <div class="grid three">
+                <figure><img src="images/s500.png" alt="kₛ = 500">
+                    <figcaption><i>k</i><sub>s</sub> = 500</figcaption>
+                </figure>
+                <figure><img src="images/s5000.png" alt="kₛ = 5,000 · default">
+                    <figcaption><i>k</i><sub>s</sub> = 5,000 · default</figcaption>
+                </figure>
+                <figure><img src="images/s50000.png" alt="kₛ = 50,000">
+                    <figcaption><i>k</i><sub>s</sub> = 50,000</figcaption>
+                </figure>
+            </div>
+            <p>The top of the cloth follows the sphere in all three drops. The difference is at the hem. The soft cloth
+                hangs lowest and gathers into narrow folds. The stiff cloth flares out at the sides and leaves more
+                space under the hem. These are the settled shapes at frame 600. A few points in the stiff run still
+                quiver.</p>
+            <h3>Flat landing</h3>
+            <div class="single">
+                <figure><img src="images/plane.png" alt="plane.json after the sheet has landed.">
+                    <figcaption>plane.json after the sheet has landed.</figcaption>
+                </figure>
+            </div>
+            <p>The flat sheet reaches the floor evenly. All four corners and the center end up at the same height, just
+                above the gray plane.</p>
+        </section>
+        <section class="page">
+            <h2>Part 4 · Folding onto itself</h2>
+            <p>A vertical sheet starts with tiny front-to-back offsets so it can buckle as it falls. To keep layers
+                apart, the simulator groups points into small boxes. Each point checks the boxes within reach. If two
+                points are closer than twice the cloth thickness, they move apart a little. Averaging those corrections
+                keeps a point caught in several folds from jumping out of the pile.</p>
+            <div class="grid three">
+                <figure><img src="images/fold-20.png" alt="Frame 20 · first folds at the base">
+                    <figcaption>Frame 20 · first folds at the base</figcaption>
+                </figure>
+                <figure><img src="images/fold-50.png" alt="Frame 50 · layers pile up">
+                    <figcaption>Frame 50 · layers pile up</figcaption>
+                </figure>
+                <figure><img src="images/fold-400.png" alt="Frame 400 · low folded pile">
+                    <figcaption>Frame 400 · low folded pile</figcaption>
+                </figure>
+            </div>
+            <h3>Changing the weight</h3>
+            <div class="grid three">
+                <figure><img src="images/foldlight-late.png" alt="Density 30">
+                    <figcaption>Density 30</figcaption>
+                </figure>
+                <figure><img src="images/fold-late.png" alt="Density 150 · default">
+                    <figcaption>Density 150 · default</figcaption>
+                </figure>
+                <figure><img src="images/foldheavy-late.png" alt="Density 500">
+                    <figcaption>Density 500</figcaption>
+                </figure>
+            </div>
+            <p>At frame 160 the light sheet has spread farther front to back, with a long folded edge facing the camera.
+                The heavy sheet has a narrower footprint and a small bunch on the right. Each run starts with the same
+                small offsets.</p>
+            <h3>Changing the stiffness</h3>
+            <div class="grid three">
+                <figure><img src="images/foldsoft-late.png" alt="kₛ = 500">
+                    <figcaption><i>k</i><sub>s</sub> = 500</figcaption>
+                </figure>
+                <figure><img src="images/fold-late.png" alt="kₛ = 5,000 · default">
+                    <figcaption><i>k</i><sub>s</sub> = 5,000 · default</figcaption>
+                </figure>
+                <figure><img src="images/foldstiff-late.png" alt="kₛ = 50,000">
+                    <figcaption><i>k</i><sub>s</sub> = 50,000</figcaption>
+                </figure>
+            </div>
+            <p>At the same frame, the soft sheet has crumpled into a low stack with short creases. The stiff sheet makes
+                a few wider bends and holds up a larger flap. The default pile is still settling, so these pictures
+                compare the motion at one moment.</p>
+        </section>
+        <section class="page">
+            <h2>Part 5 · Lighting</h2>
+            <p>A vertex shader places each corner of a triangle on the screen. Between those corners, the renderer
+                blends values such as the surface direction and texture coordinates. The fragment shader uses those
+                values to choose the color at each spot on the triangle.</p>
+            <h3>Blinn–Phong on the same sphere</h3>
+            <div class="grid two">
+                <figure><img src="images/ambient.png" alt="Ambient only">
+                    <figcaption>Ambient only</figcaption>
+                </figure>
+                <figure><img src="images/diffuse.png" alt="Diffuse only">
+                    <figcaption>Diffuse only</figcaption>
+                </figure>
+            </div>
+            <div class="grid two">
+                <figure><img src="images/specular.png" alt="Specular only">
+                    <figcaption>Specular only</figcaption>
+                </figure>
+                <figure><img src="images/combined.png" alt="All three terms">
+                    <figcaption>All three terms</figcaption>
+                </figure>
+            </div>
+            <p>Ambient light gives the whole sphere a base color. Diffuse light brightens the part facing the lamp and
+                makes the round shape visible. Specular light adds the small bright spot where the surface faces halfway
+                between the light and the camera. Adding the three gives the last image.</p>
+        </section>
+        <section class="page">
+            <h2>Part 5 · Bumps and displacement</h2>
+            <p>Both shaders read the same striped height map. Bump mapping tilts the surface direction used for
+                lighting. Displacement also moves the mesh vertices outward according to the map. The outer edge of the
+                sphere shows the difference most clearly.</p>
+            <div class="grid two">
+                <figure><img src="images/bump16.png" alt="Bump · 16 × 16 sphere">
+                    <figcaption>Bump · 16 × 16 sphere</figcaption>
+                </figure>
+                <figure><img src="images/displacement16.png" alt="Displacement · 16 × 16 sphere">
+                    <figcaption>Displacement · 16 × 16 sphere</figcaption>
+                </figure>
+            </div>
+            <div class="grid two">
+                <figure><img src="images/bump128.png" alt="Bump · 128 × 128 sphere">
+                    <figcaption>Bump · 128 × 128 sphere</figcaption>
+                </figure>
+                <figure><img src="images/displacement128.png" alt="Displacement · 128 × 128 sphere">
+                    <figcaption>Displacement · 128 × 128 sphere</figcaption>
+                </figure>
+            </div>
+            <p>The coarse bump-mapped sphere has a polygonal outline, even though the stripes across its face look
+                smooth. With displacement, the same coarse mesh has sharp steps near the top. The finer mesh has enough
+                vertices to follow each ridge, so the displaced outline becomes rounded.</p>
+            <div class="single short">
+                <figure><img src="images/bump-cloth.png" alt="Bump mapping on the four-corner sheet.">
+                    <figcaption>Bump mapping on the four-corner sheet.</figcaption>
+                </figure>
+            </div>
+            <p>On the cloth, the stripes follow the bowl. Getting the lighting to line up across each pair of triangles
+                meant following the same direction along the fabric on both triangles.</p>
+        </section>
+        <section class="page">
+            <h2>Part 5 · Texture and reflections</h2>
+            <h3>A printed fabric</h3>
+            <div class="single">
+                <figure><img src="images/print.png" alt="Custom stripe pattern on pinned4.json.">
+                    <figcaption>Custom stripe pattern on pinned4.json.</figcaption>
+                </figure>
+            </div>
+            <p>The print repeats a rust band and a narrow cream stripe on teal. Each point keeps its place in the
+                pattern as the cloth moves, so the stripes bend with the sheet and meet across triangle edges.</p>
+            <h3>Mirror finish</h3>
+            <div class="grid two">
+                <figure><img src="images/mirror-cloth.png" alt="Mirror on the four-corner sheet">
+                    <figcaption>Mirror on the four-corner sheet</figcaption>
+                </figure>
+                <figure><img src="images/mirror-sphere.png" alt="Mirror on the sphere">
+                    <figcaption>Mirror on the sphere</figcaption>
+                </figure>
+            </div>
+            <p>For the mirror, the shader reflects the viewing direction off the surface and looks up the color in the
+                surrounding panorama. The sphere shows the sky above the road in one continuous reflection. On the
+                cloth, a bend near the left corner curves the same overhead lines.</p>
+        </section>
+    </main>
+</body>
+
+</html>
